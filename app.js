@@ -167,9 +167,8 @@
   }
 
   function bump() {
-    mascot.classList.remove('bump');
-    void mascot.offsetWidth;
-    mascot.classList.add('bump');
+    if (reduce || !mascot.animate) return;
+    mascot.animate({ scale: ['1', '1.06 0.96', '0.98 1.03', '1'] }, { duration: 550, easing: 'cubic-bezier(.3, 1.6, .5, 1)' });
   }
 
   function updateHud() {
@@ -256,10 +255,25 @@
   });
 
   /* demo: Nexus links two creators by itself */
+  const touchOnly = matchMedia('(hover: none)').matches;
   function startDemo() {
     if (reduce || userTouched || demo) return;
-    demo = { queue: [1, 5], target: null, wait: 0.9 };
+    const queue = touchOnly
+      ? nodes.filter((n) => !n.linked).map((n) => n.i).sort(() => Math.random() - 0.5)
+      : [1, 5];
+    demo = { queue, target: null, wait: 0.9, loop: touchOnly };
     updateHud();
+  }
+  function endDemo() {
+    const loop = demo && demo.loop;
+    demo = null;
+    if (!loop) { setTimeout(updateHud, 900); return; }
+    updateHud();
+    setTimeout(() => {
+      if (userTouched) return;
+      nodes.forEach((n) => { if (n.linked) unlink(n); });
+      setTimeout(startDemo, 1000);
+    }, 2600);
   }
   function stopDemo() {
     if (!demo) return;
@@ -291,7 +305,7 @@
         if (!demo.target) {
           const idx = demo.queue.shift();
           demo.target = idx === undefined ? null : nodes[idx];
-          if (!demo.target) { demo = null; updateHud(); }
+          if (!demo.target) endDemo();
         }
         if (demo && demo.target) {
           T.x = demo.target.x; T.y = demo.target.y;
@@ -299,8 +313,8 @@
           if (Math.hypot(E.x - T.x, E.y - T.y) < 8) {
             link(demo.target, true);
             demo.target = null;
-            demo.wait = 0.9;
-            if (!demo.queue.length) { demo = null; setTimeout(updateHud, 900); }
+            demo.wait = demo.loop ? 0.5 : 0.9;
+            if (!demo.queue.length) endDemo();
           }
         }
       }
@@ -600,7 +614,34 @@
   }, { passive: true });
 
   /* ---------------- reveal, counters, steps ---------------- */
-  const revealTargets = $$('.h2, .lead, .stat, .svc, .case, .logos, .perks li, .form, .ct-links, .about-title');
+  function splitWords(root) {
+    let i = 0;
+    const walk = (el) => {
+      for (const node of [...el.childNodes]) {
+        if (node.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          for (const part of node.textContent.split(/(\s+)/)) {
+            if (!part) continue;
+            if (/^\s+$/.test(part)) { frag.append(' '); continue; }
+            const w = document.createElement('span');
+            w.className = 'w';
+            const inner = document.createElement('span');
+            inner.textContent = part;
+            inner.style.setProperty('--i', i++);
+            w.append(inner);
+            frag.append(w);
+          }
+          node.replaceWith(frag);
+        } else if (node.nodeType === 1 && node.tagName !== 'BR') {
+          walk(node);
+        }
+      }
+    };
+    walk(root);
+    root.classList.add('split');
+  }
+  $$('.h2, .hero-title').forEach(splitWords);
+  const revealTargets = $$('.lead, .stat, .svc, .case, .logos, .perks li, .form, .ct-links');
   revealTargets.forEach((el) => {
     el.classList.add('rv');
     const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('rv'));
@@ -634,7 +675,55 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
   revealTargets.forEach((el) => io.observe(el));
   $$('[data-count]').forEach((el) => io.observe(el));
-  $$('.steps').forEach((el) => io.observe(el));
+  $$('.steps, .h2, .kicker').forEach((el) => io.observe(el));
+  requestAnimationFrame(() => setTimeout(() => $('.hero-title').classList.add('in'), 150));
+
+  /* phone: the item in the middle of the screen is the active one */
+  const focusIO = new IntersectionObserver((entries) => {
+    for (const en of entries) en.target.classList.toggle('on', en.isIntersecting);
+  }, { rootMargin: '-40% 0px -40% 0px' });
+  $$('.svc, .step').forEach((el) => focusIO.observe(el));
+
+  /* phone: cases swipe sideways, dots show where you are */
+  const caseGrid = $('.case-grid');
+  const cases = $$('.case', caseGrid);
+  const dots = document.createElement('div');
+  dots.className = 'case-dots';
+  dots.setAttribute('aria-hidden', 'true');
+  cases.forEach(() => dots.append(document.createElement('i')));
+  caseGrid.after(dots);
+  const updDots = () => {
+    const step = cases[1] ? cases[1].offsetLeft - cases[0].offsetLeft : 1;
+    const idx = clamp(Math.round(caseGrid.scrollLeft / (step || 1)), 0, cases.length - 1);
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i === idx));
+  };
+  caseGrid.addEventListener('scroll', updDots, { passive: true });
+  updDots();
+
+  /* phone: logos run in two opposite rows */
+  const logoList = $('.logos');
+  const logoImgs = $$('img', logoList);
+  const lm = document.createElement('div');
+  lm.className = 'logo-marquee';
+  lm.setAttribute('aria-hidden', 'true');
+  [logoImgs.slice(0, 6), logoImgs.slice(6)].forEach((set, r) => {
+    const row = document.createElement('div');
+    row.className = r ? 'lm-row rev' : 'lm-row';
+    const track = document.createElement('div');
+    track.className = 'lm-track';
+    for (let k = 0; k < 2; k++) {
+      for (const im of set) {
+        const cell = document.createElement('span');
+        const copy = im.cloneNode();
+        copy.alt = '';
+        cell.append(copy);
+        track.append(cell);
+      }
+    }
+    row.append(track);
+    lm.append(row);
+  });
+  logoList.before(lm);
 
   /* ---------------- form ---------------- */
   const form = $('#form');

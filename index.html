@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creator Link — агентство инфлюенс-маркетинга</title>
+<meta name="description" content="Creator Link соединяет бренды с креаторами: стратегия, подбор блогеров, креатив, медиабаинг и аналитика.">
+<meta name="theme-color" content="#09060f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2309060f'/%3E%3Cg fill='none' stroke-width='3'%3E%3Crect x='4' y='11' width='15' height='10' rx='5' stroke='%23f3eeff'/%3E%3Crect x='13' y='11' width='15' height='10' rx='5' stroke='%23a06bff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Creator Link — на главную">
+    <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke-width="3"><rect x="3" y="11" width="16" height="10" rx="5" stroke="currentColor"/><rect x="13" y="11" width="16" height="10" rx="5" stroke="var(--v)"/></g></svg>
+    <span>creator<b>link</b></span>
+  </a>
+  <nav class="nav-links" aria-label="Разделы">
+    <a href="#services">Услуги</a>
+    <a href="#process">Как работаем</a>
+    <a href="#cases">Кейсы</a>
+    <a href="#creators">Креаторам</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+  <a class="btn btn-sm nav-cta" href="#contact">Обсудить проект</a>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <a href="#services">Услуги</a>
+  <a href="#process">Как работаем</a>
+  <a href="#cases">Кейсы</a>
+  <a href="#creators">Креаторам</a>
+  <a href="#contact">Контакты</a>
+  <a class="btn" href="#contact">Обсудить проект</a>
+</div>
+
+<main id="main">
+  <svg class="thread" id="thread" aria-hidden="true">
+    <defs>
+      <linearGradient id="threadGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#b48cff"/>
+        <stop offset=".5" stop-color="#8a4dff"/>
+        <stop offset="1" stop-color="#d36bff"/>
+      </linearGradient>
+    </defs>
+    <path class="thread-ghost" id="threadGhost"/>
+    <path class="thread-line" id="threadLine"/>
+    <circle class="thread-head" id="threadHead" r="5"/>
+  </svg>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <canvas class="hero-canvas" id="net" aria-hidden="true"></canvas>
+    <canvas class="hero-canvas hero-canvas-top" id="netTop" aria-hidden="true"></canvas>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>Агентство инфлюенс-маркетинга</p>
+        <h1 class="hero-title">
+          <span class="ht-1">Creator</span>
+          <span class="ht-2"><i>[</i>link<i>]</i></span>
+        </h1>
+        <p class="hero-sub">Соединяем бренды с креаторами, которых смотрят. Стратегия, подбор блогеров, креатив и медиабаинг — в одной связке.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Обсудить проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="btn btn-ghost" href="#cases">Смотреть кейсы</a>
+        </div>
+        <div class="hud" id="hud" aria-live="polite">
+          <div class="hud-row"><span>Ваша сеть</span><b id="hudLinks">0 из 7</b></div>
+          <div class="hud-row"><span>Охват</span><b id="hudReach">0</b></div>
+          <div class="hud-bar"><i id="hudBar"></i></div>
+          <p class="hud-msg" id="hudMsg">Потяните нить от бренда к креатору</p>
+        </div>
+      </div>
+      <div class="hero-stage" id="stage">
+        <img class="mascot" id="mascot" src="assets/orbit-star.jpg" width="1536" height="1024" alt="Nexus — фиолетовая звезда с орбитальным кольцом, талисман Creator Link" fetchpriority="high">
+      </div>
+    </div>
+    <a class="scroll-cue" href="#about" aria-label="Листать вниз"><span class="node" data-node></span>Листайте — нить тянется дальше</a>
+  </section>
+
+  <!-- PLATFORMS -->
+  <div class="marquee" aria-label="Площадки">
+    <div class="marquee-track">
+      <span>YouTube</span><em></em><span>Telegram</span><em></em><span>VK Видео</span><em></em><span>RuTube</span><em></em><span>Twitch</span><em></em><span>Дзен</span><em></em><span>TikTok</span><em></em><span>MAX</span><em></em>
+      <span aria-hidden="true">YouTube</span><em></em><span aria-hidden="true">Telegram</span><em></em><span aria-hidden="true">VK Видео</span><em></em><span aria-hidden="true">RuTube</span><em></em><span aria-hidden="true">Twitch</span><em></em><span aria-hidden="true">Дзен</span><em></em><span aria-hidden="true">TikTok</span><em></em><span aria-hidden="true">MAX</span><em></em>
+    </div>
+  </div>
+
+  <!-- ABOUT + STATS (заглушки цифр: заменить на реальные) -->
+  <section class="section about" id="about">
+    <div class="wrap">
+      <div class="kicker"><span class="node" data-node></span><span class="num">01</span>Агентство</div>
+      <h2 class="h2 about-title">Мы не покупаем рекламу. Мы <span class="v">связываем</span> бренд с людьми, которым аудитория уже доверяет.</h2>
+      <div class="stats">
+        <div class="stat"><b data-count="120" data-suffix="+">0</b><span>запущенных кампаний</span></div>
+        <div class="stat"><b data-count="3000" data-suffix="+">0</b><span>креаторов в базе</span></div>
+        <div class="stat"><b data-count="450" data-suffix=" млн">0</b><span>просмотров интеграций</span></div>
+        <div class="stat"><b data-count="48" data-suffix=" ч">0</b><span>до первого медиаплана</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services" id="services">
+    <div class="wrap">
+      <div class="kicker"><span class="node" data-node></span><span class="num">02</span>Услуги</div>
+      <h2 class="h2">Что мы <span class="v">связываем</span></h2>
+      <ol class="svc-list">
+        <li class="svc">
+          <span class="svc-n">01</span>
+          <h3>Реклама у блогеров на YouTube</h3>
+          <p>Интеграции, преролы и спецвыпуски. Подбираем каналы по аудитории и динамике просмотров, сравниваем ставки, ведём переговоры.</p>
+          <span class="svc-arrow" aria-hidden="true"></span>
+        </li>
+        <li class="svc">
+          <span class="svc-n">02</span>
+          <h3>Посевы в Telegram</h3>
+          <p>Каналы по тематике и гео, проверка на накрутки, закупка пакетами, контроль выходов и отчёт по каждому посту.</p>
+          <span class="svc-arrow" aria-hidden="true"></span>
+        </li>
+        <li class="svc">
+          <span class="svc-n">03</span>
+          <h3>VK Видео, RuTube, Дзен, MAX</h3>
+          <p>Отечественные площадки: авторы, форматы и механики, которые работают именно там.</p>
+          <span class="svc-arrow" aria-hidden="true"></span>
+        </li>
+        <li class="svc">
+          <span class="svc-n">04</span>
+          <h3>Вертикальные видео</h3>
+          <p>Shorts, клипы и рилсы с креаторами: быстрый охват, UGC для перфоманса, тесты креативов.</p>
+          <span class="svc-arrow" aria-hidden="true"></span>
+        </li>
+        <li class="svc">
+          <span class="svc-n">05</span>
+          <h3>Медиабаинг</h3>
+          <p>Медиаплан под бюджет, прогноз охвата и цены контакта, договоры, маркировка и работа с ОРД.</p>
+          <span class="svc-arrow" aria-hidden="true"></span>
+        </li>
+        <li class="svc">
+          <span class="svc-n">06</span>
+          <h3>Креатив и спецпроекты</h3>
+          <p>Механики, сценарии интеграций, коллаборации и продакшн — сохраняем голос автора и характер бренда.</p>
+          <span class="svc-arrow" aria-hidden="true"></span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section process" id="process">
+    <div class="wrap">
+      <div class="kicker"><span class="node" data-node></span><span class="num">03</span>Как работаем</div>
+      <h2 class="h2">Четыре узла <span class="v">одной нити</span></h2>
+      <div class="steps">
+        <div class="step"><span class="step-dot"></span><span class="step-n">01</span><h3>Стратегия</h3><p>Цель, аудитория, роль креаторов и KPI — фиксируем до запуска.</p></div>
+        <div class="step"><span class="step-dot"></span><span class="step-n">02</span><h3>Подбор</h3><p>Авторы по аудитории, вовлечённости и цене контакта. Отсеиваем накрутки.</p></div>
+        <div class="step"><span class="step-dot"></span><span class="step-n">03</span><h3>Запуск</h3><p>Сценарии, согласования, маркировка и контроль каждого выхода.</p></div>
+        <div class="step"><span class="step-dot"></span><span class="step-n">04</span><h3>Отчёт</h3><p>Прогноз против факта по каждому автору и выводы для следующей кампании.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES (примеры: заменить на реальные кейсы) -->
+  <section class="section cases" id="cases">
+    <div class="wrap">
+      <div class="kicker"><span class="node" data-node></span><span class="num">04</span>Кейсы</div>
+      <h2 class="h2">Связи, которые <span class="v">сработали</span></h2>
+      <div class="case-grid">
+        <article class="case c1">
+          <div class="case-cover"><span class="case-tag">Геймдев · YouTube + Twitch</span><span class="case-big">GAME<br>LAUNCH</span></div>
+          <div class="case-body">
+            <h3>Запуск мобильной игры через стримеров и обзорщиков</h3>
+            <dl class="case-stats"><div><dt>Интеграций</dt><dd>42</dd></div><div><dt>Просмотров</dt><dd>18 млн</dd></div><div><dt>Авторов</dt><dd>27</dd></div></dl>
+          </div>
+        </article>
+        <article class="case c2">
+          <div class="case-cover"><span class="case-tag">Финтех · Telegram</span><span class="case-big">FIN<br>TECH</span></div>
+          <div class="case-body">
+            <h3>Посевы для финтех-приложения с оплатой за установку</h3>
+            <dl class="case-stats"><div><dt>Каналов</dt><dd>120</dd></div><div><dt>Установок</dt><dd>63 тыс.</dd></div><div><dt>CPI ниже плана</dt><dd>−31 %</dd></div></dl>
+          </div>
+        </article>
+        <article class="case c3">
+          <div class="case-cover"><span class="case-tag">Бьюти · Shorts и клипы</span><span class="case-big">BEAU<br>TY</span></div>
+          <div class="case-body">
+            <h3>Вертикальные обзоры новой линейки косметики</h3>
+            <dl class="case-stats"><div><dt>Креаторов</dt><dd>25</dd></div><div><dt>Охват</dt><dd>9,4 млн</dd></div><div><dt>ER</dt><dd>7,8 %</dd></div></dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="section brands" id="brands">
+    <div class="wrap">
+      <div class="kicker"><span class="node" data-node></span><span class="num">05</span>Бренды</div>
+      <h2 class="h2">Здесь будет <span class="v">ваш логотип</span></h2>
+      <p class="lead">Свободных мест в сети пока достаточно. Займите своё.</p>
+      <div class="slots">
+        <span class="slot"></span><span class="slot"></span><span class="slot"></span><a class="slot slot-you" href="#contact"><b>+</b> ваш бренд</a><span class="slot"></span><span class="slot"></span>
+        <span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATORS -->
+  <section class="section creators" id="creators">
+    <div class="wrap">
+      <div class="kicker"><span class="node" data-node></span><span class="num">06</span>Креаторам</div>
+      <div class="cr-grid">
+        <div>
+          <h2 class="h2">Ты креатор?<br><span class="v">Подключайся</span> к сети</h2>
+          <p class="lead">Если у тебя стабильно от 30 000 просмотров — приведём рекламодателей под твою тематику и возьмём на себя всё, кроме контента.</p>
+          <a class="btn" href="#contact">Подать заявку <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+        <ul class="perks">
+          <li><b>01</b><span>Рекламодатели под твою тематику, без случайных интеграций</span></li>
+          <li><b>02</b><span>Договоры, маркировка и закрывающие документы — на нас</span></li>
+          <li><b>03</b><span>Выплаты в срок, прозрачные условия до старта</span></li>
+          <li><b>04</b><span>Растим стоимость размещений и упаковываем канал для брендов</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <div class="kicker"><span class="node node-end" data-node></span><span class="num">07</span>Контакты</div>
+      <div class="ct-grid">
+        <div>
+          <h2 class="h2 ct-title">Давайте <span class="v">свяжемся</span></h2>
+          <p class="lead">Опишите задачу в двух словах — вернёмся с идеями и предварительным медиапланом в течение рабочего дня.</p>
+          <div class="ct-links">
+            <a href="https://t.me/creatorlink" target="_blank" rel="noopener">Telegram <span>@creatorlink</span></a>
+            <a href="mailto:hello@creatorlink.ru">Почта <span>hello@creatorlink.ru</span></a>
+          </div>
+          <img class="ct-mascot" src="assets/orbit-star.jpg" width="1536" height="1024" alt="" loading="lazy">
+        </div>
+        <form class="form" id="form" novalidate>
+          <label class="field"><span>Как к вам обращаться</span><input name="name" autocomplete="name" required></label>
+          <label class="field"><span>Телефон, почта или Telegram</span><input name="contact" required></label>
+          <label class="field"><span>Задача</span><textarea name="task" rows="3"></textarea></label>
+          <label class="check"><input type="checkbox" name="agree" required><span>Согласен на обработку персональных данных</span></label>
+          <button class="btn btn-full" type="submit">Отправить задачу <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+          <p class="form-note" id="formNote" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-big" aria-hidden="true">creator<span>link</span></div>
+  <div class="wrap footer-row">
+    <span>© 2026 Creator Link</span>
+    <a href="#top">Наверх ↑</a>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -179,16 +179,10 @@
     hudLinks.textContent = `${linked.length} из ${nodes.length}`;
     hudBar.style.width = `${(linked.length / nodes.length) * 100}%`;
     targetReach = total;
-    if (demo && !userTouched) {
-      hudMsg.textContent = 'Nexus показывает, как это работает…';
-    } else if (linked.length === 0) {
-      hudMsg.textContent = small ? 'Нажмите на креатора — Nexus протянет нить' : 'Подведите нить к креатору и кликните';
-    } else if (linked.length < 3) {
-      hudMsg.textContent = 'Хорошая связь. Добавим ещё?';
-    } else if (linked.length < nodes.length) {
-      hudMsg.textContent = 'Охват растёт — так и работает инфлюенс';
+    if (linked.length === nodes.length) {
+      hudMsg.innerHTML = 'Все на связи. <a href="#contact">Обсудим проект</a>';
     } else {
-      hudMsg.innerHTML = 'Все на связи. Теперь ваш бренд — <a href="#contact">обсудим проект</a>';
+      hudMsg.textContent = '';
     }
   }
   let targetReach = 0;
@@ -239,19 +233,9 @@
     if (!userTouched && !onCopy(e)) stopDemo();
     hovered = onCopy(e) ? null : nodeAt(p.x, p.y, 18);
     hero.style.cursor = hovered ? 'pointer' : '';
-    if (!reduce) {
-      const dx = clamp((p.x - C.x) / W, -0.5, 0.5);
-      const dy = clamp((p.y - C.y) / H, -0.5, 0.5);
-      mascot.style.setProperty('--tilt', `${dx * 8}deg`);
-      mascot.style.setProperty('--mx', `${dx * 24}px`);
-      mascot.style.setProperty('--my', `${dy * 18}px`);
-    }
   });
   hero.addEventListener('pointerleave', () => {
     pointer.in = false; hovered = null; hero.style.cursor = '';
-    mascot.style.setProperty('--tilt', '0deg');
-    mascot.style.setProperty('--mx', '0px');
-    mascot.style.setProperty('--my', '0px');
   });
   let downAt = null;
   hero.addEventListener('pointerdown', (e) => {
@@ -452,17 +436,17 @@
       ctx.fill();
       // initial
       ctx.fillStyle = '#fff';
-      ctx.font = `700 ${Math.round(r * 0.72)}px Unbounded, sans-serif`;
+      ctx.font = `800 ${Math.round(r * 0.8)}px Onest, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(nd.name[0], nd.x, nd.y + 1);
       // label
       const ly = nd.y + r + 20;
       const lx = clamp(nd.x, 46, W - 46);
-      ctx.font = `700 ${small ? 11 : 13}px Manrope, sans-serif`;
+      ctx.font = `700 ${small ? 11 : 13}px Onest, sans-serif`;
       ctx.fillStyle = '#f3eeff';
       ctx.fillText(nd.name, lx, ly);
-      ctx.font = `600 ${small ? 10 : 12}px Manrope, sans-serif`;
+      ctx.font = `500 ${small ? 10 : 12}px Onest, sans-serif`;
       ctx.fillStyle = nd.linked ? '#c4a4ff' : 'rgba(169, 156, 198, 0.9)';
       ctx.fillText(`${nd.linked ? '✓ ' : ''}${nd.pf} · ${fmtReach(nd.reach)}`, lx, ly + (small ? 14 : 17));
       ctx.restore();
@@ -591,7 +575,7 @@
   }, { passive: true });
 
   /* ---------------- reveal, counters, steps ---------------- */
-  const revealTargets = $$('.h2, .lead, .stat, .svc, .case, .slots, .perks li, .form, .ct-links, .about-title');
+  const revealTargets = $$('.h2, .lead, .stat, .svc, .case, .logos, .perks li, .form, .ct-links, .about-title');
   revealTargets.forEach((el) => {
     el.classList.add('rv');
     const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('rv'));

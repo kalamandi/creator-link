@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2309060f'/%3E%3Cg fill='none' stroke-width='3'%3E%3Crect x='4' y='11' width='15' height='10' rx='5' stroke='%23f3eeff'/%3E%3Crect x='13' y='11' width='15' height='10' rx='5' stroke='%23a06bff'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -61,10 +61,9 @@
     <canvas class="hero-canvas hero-canvas-top" id="netTop" aria-hidden="true"></canvas>
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span>Агентство инфлюенс-маркетинга</p>
         <h1 class="hero-title">
-          <span class="ht-1">Creator</span>
-          <span class="ht-2"><i>[</i>link<i>]</i></span>
+          <span class="ht-1">Агентство</span>
+          <span class="ht-2">инфлюенс-маркетинга</span>
         </h1>
         <p class="hero-sub">Соединяем бренды с креаторами, которых смотрят. Стратегия, подбор блогеров, креатив и медиабаинг — в одной связке.</p>
         <div class="hero-actions">
@@ -75,14 +74,13 @@
           <div class="hud-row"><span>Ваша сеть</span><b id="hudLinks">0 из 7</b></div>
           <div class="hud-row"><span>Охват</span><b id="hudReach">0</b></div>
           <div class="hud-bar"><i id="hudBar"></i></div>
-          <p class="hud-msg" id="hudMsg">Потяните нить от бренда к креатору</p>
+          <p class="hud-msg" id="hudMsg"></p>
         </div>
       </div>
       <div class="hero-stage" id="stage">
         <img class="mascot" id="mascot" src="assets/orbit-star.jpg" width="1536" height="1024" alt="Nexus — фиолетовая звезда с орбитальным кольцом, талисман Creator Link" fetchpriority="high">
       </div>
     </div>
-    <a class="scroll-cue" href="#about" aria-label="Листать вниз"><span class="node" data-node></span>Листайте — нить тянется дальше</a>
   </section>
 
   <!-- PLATFORMS -->
@@ -117,37 +115,31 @@
           <span class="svc-n">01</span>
           <h3>Реклама у блогеров на YouTube</h3>
           <p>Интеграции, преролы и спецвыпуски. Подбираем каналы по аудитории и динамике просмотров, сравниваем ставки, ведём переговоры.</p>
-          <span class="svc-arrow" aria-hidden="true"></span>
         </li>
         <li class="svc">
           <span class="svc-n">02</span>
           <h3>Посевы в Telegram</h3>
           <p>Каналы по тематике и гео, проверка на накрутки, закупка пакетами, контроль выходов и отчёт по каждому посту.</p>
-          <span class="svc-arrow" aria-hidden="true"></span>
         </li>
         <li class="svc">
           <span class="svc-n">03</span>
           <h3>VK Видео, RuTube, Дзен, MAX</h3>
           <p>Отечественные площадки: авторы, форматы и механики, которые работают именно там.</p>
-          <span class="svc-arrow" aria-hidden="true"></span>
         </li>
         <li class="svc">
           <span class="svc-n">04</span>
           <h3>Вертикальные видео</h3>
           <p>Shorts, клипы и рилсы с креаторами: быстрый охват, UGC для перфоманса, тесты креативов.</p>
-          <span class="svc-arrow" aria-hidden="true"></span>
         </li>
         <li class="svc">
           <span class="svc-n">05</span>
           <h3>Медиабаинг</h3>
           <p>Медиаплан под бюджет, прогноз охвата и цены контакта, договоры, маркировка и работа с ОРД.</p>
-          <span class="svc-arrow" aria-hidden="true"></span>
         </li>
         <li class="svc">
           <span class="svc-n">06</span>
           <h3>Креатив и спецпроекты</h3>
           <p>Механики, сценарии интеграций, коллаборации и продакшн — сохраняем голос автора и характер бренда.</p>
-          <span class="svc-arrow" aria-hidden="true"></span>
         </li>
       </ol>
     </div>
@@ -202,12 +194,22 @@
   <section class="section brands" id="brands">
     <div class="wrap">
       <div class="kicker"><span class="node" data-node></span><span class="num">05</span>Бренды</div>
-      <h2 class="h2">Здесь будет <span class="v">ваш логотип</span></h2>
-      <p class="lead">Свободных мест в сети пока достаточно. Займите своё.</p>
-      <div class="slots">
-        <span class="slot"></span><span class="slot"></span><span class="slot"></span><a class="slot slot-you" href="#contact"><b>+</b> ваш бренд</a><span class="slot"></span><span class="slot"></span>
-        <span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
-      </div>
+      <h2 class="h2">Бренды, которые <span class="v">выбирают креаторов</span></h2>
+      <!-- логотипы для примера: заменить на реальных клиентов -->
+      <ul class="logos">
+        <li><img src="assets/brands/lesta.svg" alt="Леста Игры" loading="lazy"></li>
+        <li><img src="assets/brands/tinkoff.svg" alt="Тинькофф" loading="lazy"></li>
+        <li><img src="assets/brands/skillbox.svg" alt="Skillbox" loading="lazy"></li>
+        <li><img src="assets/brands/realme.svg" alt="realme" loading="lazy"></li>
+        <li><img src="assets/brands/samokat.svg" alt="Самокат" loading="lazy"></li>
+        <li class="logo-you"><a href="#contact"><b>+</b> ваш бренд</a></li>
+        <li><img src="assets/brands/litres.svg" alt="Литрес" loading="lazy"></li>
+        <li><img src="assets/brands/bitrix24.svg" alt="Битрикс24" loading="lazy"></li>
+        <li><img src="assets/brands/chitai-gorod.svg" alt="Читай-город" loading="lazy"></li>
+        <li><img src="assets/brands/autoru.svg" alt="Авто.ру" loading="lazy"></li>
+        <li><img src="assets/brands/war-thunder.svg" alt="War Thunder" loading="lazy"></li>
+        <li><img src="assets/brands/doshirak.svg" alt="Doshirak" loading="lazy"></li>
+      </ul>
     </div>
   </section>
 

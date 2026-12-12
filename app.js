@@ -35,7 +35,7 @@
   const avatar = new Image();
   avatar.decoding = 'async';
   avatar.src = 'assets/creators/nomatter.png';
-  for (const hue of [248, 296, 232, 276, 312, 258, 268]) {
+  for (const hue of [352, 4, 358, 10, 348, 2, 6].slice(0, innerWidth <= 820 ? 5 : 7)) {
     CREATORS.push({ name: 'nomatter', pf: 'YouTube', reach: 4320, hue, pic: avatar });
   }
   const nodes = CREATORS.map((c, i) => ({
@@ -141,9 +141,9 @@
     const imgW = mascot.getBoundingClientRect().width || sr.width * 1.1;
     A.x = C.x - imgW * 0.03;
     A.y = C.y + imgW * 0.01;
-    nodeR = small ? 22 : 30;
-    const rx = sr.width * (small ? 0.42 : 0.5);
-    const ry = sr.height * (small ? 0.4 : 0.46);
+    nodeR = small ? 25 : 30;
+    const rx = sr.width * (small ? 0.36 : 0.5);
+    const ry = sr.height * (small ? 0.38 : 0.46);
     const n = nodes.length;
     nodes.forEach((nd, i) => {
       const ang = -Math.PI / 2 + (i / n) * Math.PI * 2 + (small ? 0 : 0.18);
@@ -348,13 +348,13 @@
     ctx.globalCompositeOperation = 'lighter';
     rope.path();
     ctx.lineCap = 'round';
-    ctx.strokeStyle = `rgba(138, 77, 255, ${strong ? 0.28 : 0.18})`;
+    ctx.strokeStyle = `rgba(237, 95, 102, ${strong ? 0.28 : 0.18})`;
     ctx.lineWidth = strong ? 9 : 7;
     ctx.stroke();
-    ctx.strokeStyle = `rgba(150, 95, 255, ${strong ? 0.5 : 0.35})`;
+    ctx.strokeStyle = `rgba(239, 111, 118, ${strong ? 0.5 : 0.35})`;
     ctx.lineWidth = 4;
     ctx.stroke();
-    ctx.strokeStyle = strong ? '#e4d6ff' : '#c9adff';
+    ctx.strokeStyle = strong ? '#fbdadc' : '#f7b5b9';
     ctx.lineWidth = 1.6;
     ctx.stroke();
     ctx.restore();
@@ -365,8 +365,8 @@
     ctx.globalCompositeOperation = 'lighter';
     const g = ctx.createRadialGradient(x, y, 0, x, y, r * 4);
     g.addColorStop(0, `rgba(255, 255, 255, ${a})`);
-    g.addColorStop(0.25, `rgba(190, 150, 255, ${a * 0.7})`);
-    g.addColorStop(1, 'rgba(138, 77, 255, 0)');
+    g.addColorStop(0.25, `rgba(244, 161, 164, ${a * 0.7})`);
+    g.addColorStop(1, 'rgba(237, 95, 102, 0)');
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(x, y, r * 4, 0, Math.PI * 2);
@@ -384,7 +384,7 @@
     // faint guide lines from Nexus to every creator
     ctx.save();
     ctx.setLineDash([2, 7]);
-    ctx.strokeStyle = 'rgba(180, 150, 255, 0.16)';
+    ctx.strokeStyle = 'rgba(244, 161, 166, 0.16)';
     ctx.lineWidth = 1;
     for (const nd of nodes) {
       if (nd.linked) continue;
@@ -422,8 +422,8 @@
       if (nd.linked) {
         ctx.globalCompositeOperation = 'lighter';
         const g = ctx.createRadialGradient(nd.x, nd.y, r * 0.6, nd.x, nd.y, r * 2.4);
-        g.addColorStop(0, 'rgba(138, 77, 255, 0.45)');
-        g.addColorStop(1, 'rgba(138, 77, 255, 0)');
+        g.addColorStop(0, 'rgba(237, 95, 102, 0.45)');
+        g.addColorStop(1, 'rgba(237, 95, 102, 0)');
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(nd.x, nd.y, r * 2.4, 0, Math.PI * 2);
@@ -431,7 +431,7 @@
         ctx.globalCompositeOperation = 'source-over';
       }
       // orbit ring
-      ctx.strokeStyle = nd.linked ? 'rgba(200, 170, 255, 0.85)' : `rgba(180, 150, 255, ${0.25 + nd.hover * 0.5})`;
+      ctx.strokeStyle = nd.linked ? 'rgba(246, 178, 182, 0.85)' : `rgba(244, 161, 166, ${0.25 + nd.hover * 0.5})`;
       ctx.lineWidth = 1.2;
       ctx.setLineDash(nd.linked ? [] : [3, 5]);
       ctx.lineDashOffset = -time * 10;
@@ -449,11 +449,11 @@
         ctx.clip();
         ctx.drawImage(nd.pic, nd.x - r, nd.y - r, r * 2, r * 2);
         if (!nd.linked) {
-          ctx.fillStyle = 'rgba(10, 9, 17, 0.28)';
+          ctx.fillStyle = 'rgba(16, 10, 10, 0.28)';
           ctx.fillRect(nd.x - r, nd.y - r, r * 2, r * 2);
         }
         ctx.restore();
-        ctx.strokeStyle = nd.linked ? '#c9adff' : 'rgba(243, 238, 255, 0.35)';
+        ctx.strokeStyle = nd.linked ? '#f7b5b9' : 'rgba(253, 240, 241, 0.35)';
         ctx.lineWidth = nd.linked ? 2 : 1.2;
         ctx.beginPath();
         ctx.arc(nd.x, nd.y, r, 0, Math.PI * 2);
@@ -466,7 +466,7 @@
         ctx.beginPath();
         ctx.arc(nd.x, nd.y, r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = '#fff';
+        ctx.fillStyle = '#ffffff';
         ctx.font = `800 ${Math.round(r * 0.8)}px Onest, sans-serif`;
         ctx.fillText(nd.name[0], nd.x, nd.y + 1);
       }
@@ -478,10 +478,10 @@
       const half = ctx.measureText(subs).width / 2 + 6;
       const lx = clamp(nd.x, half, W - half);
       ctx.font = `700 ${small ? 11 : 13}px Onest, sans-serif`;
-      ctx.fillStyle = '#f3eeff';
+      ctx.fillStyle = '#fdf0f1';
       ctx.fillText(nd.name, lx, ly);
       ctx.font = `500 ${small ? 10 : 12}px Onest, sans-serif`;
-      ctx.fillStyle = nd.linked ? '#c4a4ff' : 'rgba(169, 156, 198, 0.9)';
+      ctx.fillStyle = nd.linked ? '#f6adb1' : 'rgba(194, 160, 162, 0.9)';
       if (small) {
         ctx.fillText(`${nd.linked ? '✓ ' : ''}${subs}`, lx, ly + lh);
       } else {
@@ -497,7 +497,7 @@
       ctx.globalCompositeOperation = 'lighter';
       for (const p of particles) {
         p.x += p.vx; p.y += p.vy; p.vx *= 0.94; p.vy *= 0.94; p.life -= dt * 1.4;
-        ctx.fillStyle = `rgba(210, 180, 255, ${Math.max(0, p.life)})`;
+        ctx.fillStyle = `rgba(248, 188, 190, ${Math.max(0, p.life)})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
         ctx.fill();

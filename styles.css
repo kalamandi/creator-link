@@ -18,7 +18,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -190,7 +190,7 @@ main { position: relative; }
 .kicker { position: relative; }
 .kicker .node { position: absolute; left: calc(-1 * min(36px, var(--pad) - 10px) - 7px); top: 50%; margin-top: -7px; }
 @media (max-width: 820px) {
-  .kicker .node { width: 10px; height: 10px; margin-top: -5px; left: -16px; border-width: 1.5px; }
+  .thread, .kicker .node { display: none; }
 }
 .h2 { margin: 0 0 40px; font: 400 clamp(30px, 4.2vw, 62px)/1.08 var(--head); letter-spacing: -.01em; max-width: 18em; }
 .lead { color: var(--mute); font-size: clamp(16px, 1.3vw, 19px); max-width: 34em; margin: -16px 0 36px; }
@@ -331,13 +331,14 @@ main { position: relative; }
   .stat:nth-child(odd) { border-right: 1px solid var(--line); }
   .stat:nth-child(even) { padding-left: 16px !important; }
   .stat:nth-last-child(-n+2) { border-bottom: 0; }
-  .svc { padding: 24px 4px; gap: 10px 14px; }
-  .svc-n { align-self: start; padding-top: 6px; }
-  .steps { grid-template-columns: 1fr; gap: 0; padding-left: 34px; }
-  .steps::before { left: 7px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform-origin: top; transform: scaleY(var(--p, 0)); background: linear-gradient(180deg, var(--v), rgba(138, 77, 255, .1)); }
-  .step { padding: 0 0 34px; }
-  .step-dot { left: -34px; top: 2px; }
-  .step h3 { margin-top: 8px; }
+  .svc { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
+  .svc p { grid-column: auto; }
+  .steps { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line); }
+  .steps::before, .step-dot { display: none; }
+  .step { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .step-n { grid-row: span 2; font: 400 30px/1 var(--head); }
+  .step h3 { margin: 2px 0 8px; }
+  .step p { max-width: none; }
   .case-grid { grid-template-columns: 1fr; }
   .case-grid .case:last-child { grid-column: auto; }
   .case-grid .case:last-child .case-cover { aspect-ratio: 4 / 3; }

@@ -143,7 +143,7 @@
     A.y = C.y + imgW * 0.01;
     nodeR = small ? 22 : 30;
     const rx = sr.width * (small ? 0.42 : 0.5);
-    const ry = sr.height * (small ? 0.36 : 0.46);
+    const ry = sr.height * (small ? 0.4 : 0.46);
     const n = nodes.length;
     nodes.forEach((nd, i) => {
       const ang = -Math.PI / 2 + (i / n) * Math.PI * 2 + (small ? 0 : 0.18);
@@ -459,7 +459,7 @@
       // label
       const ly = nd.y + r + 20;
       const lh = small ? 13 : 16;
-      const subs = `${fmtReach(nd.reach)} подписчиков`;
+      const subs = small ? `${nd.pf} · ${fmtReach(nd.reach)}` : `${fmtReach(nd.reach)} подписчиков`;
       ctx.font = `500 ${small ? 10 : 12}px Onest, sans-serif`;
       const half = ctx.measureText(subs).width / 2 + 6;
       const lx = clamp(nd.x, half, W - half);
@@ -468,8 +468,12 @@
       ctx.fillText(nd.name, lx, ly);
       ctx.font = `500 ${small ? 10 : 12}px Onest, sans-serif`;
       ctx.fillStyle = nd.linked ? '#c4a4ff' : 'rgba(169, 156, 198, 0.9)';
-      ctx.fillText(`${nd.linked ? '✓ ' : ''}${nd.pf}`, lx, ly + lh);
-      ctx.fillText(subs, lx, ly + lh * 2);
+      if (small) {
+        ctx.fillText(`${nd.linked ? '✓ ' : ''}${subs}`, lx, ly + lh);
+      } else {
+        ctx.fillText(`${nd.linked ? '✓ ' : ''}${nd.pf}`, lx, ly + lh);
+        ctx.fillText(subs, lx, ly + lh * 2);
+      }
       ctx.restore();
     }
 

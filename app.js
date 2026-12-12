@@ -32,12 +32,14 @@
   const hudMsg = $('#hudMsg');
 
   const CREATORS = [];
-  const avatar = new Image();
-  avatar.decoding = 'async';
-  avatar.src = 'assets/creators/nomatter.png';
-  for (const hue of [352, 4, 358, 10, 348, 2, 6].slice(0, innerWidth <= 820 ? 5 : 7)) {
-    CREATORS.push({ name: 'nomatter', pf: 'YouTube', reach: 4320, hue, pic: avatar });
-  }
+  const pic = (src) => { const im = new Image(); im.decoding = 'async'; im.referrerPolicy = 'no-referrer'; im.src = src; return im; };
+  const PEOPLE = [
+    { name: 'cookie', pf: 'YouTube', reach: 349000, pic: pic('https://yt3.googleusercontent.com/j-Bfx7RpE3g_MNO87fn-JVyG_rgLm9rl0oGIu55s2zdzyd1Mun-ViD9DTxnl3KfcDDDW6aiA=s176-c-k-c0x00ffffff-no-rj') },
+    { name: 'nomatter', pf: 'YouTube', reach: 4320, pic: pic('assets/creators/nomatter.png') },
+  ];
+  [352, 4, 358, 10, 348, 2, 6].slice(0, innerWidth <= 820 ? 5 : 7).forEach((hue, i) => {
+    CREATORS.push({ ...PEOPLE[i % PEOPLE.length], hue });
+  });
   const nodes = CREATORS.map((c, i) => ({
     ...c, i, x: 0, y: 0, bx: 0, by: 0, ph: i * 1.7,
     linked: false, rope: null, pop: 0, hover: 0, pulse: Math.random(),

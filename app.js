@@ -32,14 +32,21 @@
   const hudMsg = $('#hudMsg');
 
   const CREATORS = [
-    { name: 'Техно', pf: 'YouTube', reach: 2.1e6, hue: 248 },
-    { name: 'Бьюти', pf: 'Shorts', reach: 1.4e6, hue: 296 },
-    { name: 'Финансы', pf: 'Telegram', reach: 460e3, hue: 232 },
-    { name: 'Кино', pf: 'RuTube', reach: 690e3, hue: 276 },
-    { name: 'Фуд', pf: 'VK Видео', reach: 540e3, hue: 312 },
-    { name: 'Спорт', pf: 'Telegram', reach: 310e3, hue: 258 },
-    { name: 'Геймер', pf: 'Twitch', reach: 820e3, hue: 268 },
+    { name: 'Техно', pf: 'YouTube', reach: 2.1e6, hue: 248, img: 'tech' },
+    { name: 'Бьюти', pf: 'Shorts', reach: 1.4e6, hue: 296, img: 'beauty' },
+    { name: 'Финансы', pf: 'Telegram', reach: 460e3, hue: 232, img: 'finance' },
+    { name: 'Кино', pf: 'RuTube', reach: 690e3, hue: 276, img: 'cinema' },
+    { name: 'Фуд', pf: 'VK Видео', reach: 540e3, hue: 312, img: 'food' },
+    { name: 'Спорт', pf: 'Telegram', reach: 310e3, hue: 258, img: 'fitness' },
+    { name: 'Геймер', pf: 'Twitch', reach: 820e3, hue: 268, img: 'gamer' },
   ];
+  // аватарки — вымышленные блогеры, сгенерированы для примера
+  for (const c of CREATORS) {
+    const im = new Image();
+    im.decoding = 'async';
+    im.src = `assets/creators/${c.img}.jpg`;
+    c.pic = im;
+  }
   const nodes = CREATORS.map((c, i) => ({
     ...c, i, x: 0, y: 0, bx: 0, by: 0, ph: i * 1.7,
     linked: false, rope: null, pop: 0, hover: 0, pulse: Math.random(),
@@ -142,7 +149,7 @@
     const imgW = mascot.getBoundingClientRect().width || sr.width * 1.1;
     A.x = C.x - imgW * 0.03;
     A.y = C.y + imgW * 0.01;
-    nodeR = small ? 19 : 26;
+    nodeR = small ? 22 : 30;
     const rx = sr.width * (small ? 0.42 : 0.5);
     const ry = sr.height * (small ? 0.41 : 0.46);
     const n = nodes.length;
@@ -426,20 +433,37 @@
       ctx.arc(nd.x, nd.y, r + 7, 0, Math.PI * 2);
       ctx.stroke();
       ctx.setLineDash([]);
-      // body
-      const g2 = ctx.createRadialGradient(nd.x - r * 0.35, nd.y - r * 0.4, r * 0.1, nd.x, nd.y, r);
-      g2.addColorStop(0, `hsl(${nd.hue} 95% ${nd.linked ? 78 : 70}%)`);
-      g2.addColorStop(1, `hsl(${nd.hue} 70% ${nd.linked ? 42 : 28}%)`);
-      ctx.fillStyle = g2;
-      ctx.beginPath();
-      ctx.arc(nd.x, nd.y, r, 0, Math.PI * 2);
-      ctx.fill();
-      // initial
-      ctx.fillStyle = '#fff';
-      ctx.font = `800 ${Math.round(r * 0.8)}px Onest, sans-serif`;
+      // body: avatar, or a gradient with the initial until it loads
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(nd.name[0], nd.x, nd.y + 1);
+      if (nd.pic.complete && nd.pic.naturalWidth) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(nd.x, nd.y, r, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(nd.pic, nd.x - r, nd.y - r, r * 2, r * 2);
+        if (!nd.linked) {
+          ctx.fillStyle = 'rgba(10, 9, 17, 0.28)';
+          ctx.fillRect(nd.x - r, nd.y - r, r * 2, r * 2);
+        }
+        ctx.restore();
+        ctx.strokeStyle = nd.linked ? '#c9adff' : 'rgba(243, 238, 255, 0.35)';
+        ctx.lineWidth = nd.linked ? 2 : 1.2;
+        ctx.beginPath();
+        ctx.arc(nd.x, nd.y, r, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        const g2 = ctx.createRadialGradient(nd.x - r * 0.35, nd.y - r * 0.4, r * 0.1, nd.x, nd.y, r);
+        g2.addColorStop(0, `hsl(${nd.hue} 95% ${nd.linked ? 78 : 70}%)`);
+        g2.addColorStop(1, `hsl(${nd.hue} 70% ${nd.linked ? 42 : 28}%)`);
+        ctx.fillStyle = g2;
+        ctx.beginPath();
+        ctx.arc(nd.x, nd.y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = `800 ${Math.round(r * 0.8)}px Onest, sans-serif`;
+        ctx.fillText(nd.name[0], nd.x, nd.y + 1);
+      }
       // label
       const ly = nd.y + r + 20;
       const lx = clamp(nd.x, 46, W - 46);

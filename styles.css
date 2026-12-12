@@ -320,7 +320,7 @@ main { position: relative; }
   .hero-grid { grid-template-columns: 1fr; grid-template-rows: auto; gap: 0; }
   .hero-copy { display: contents; }
   .hero-title { order: 2; font-size: clamp(28px, 8vw, 52px); }
-  .hero-stage { order: 3; height: 46vh; min-height: 330px; max-height: 420px; margin: 0 -12px 18px; }
+  .hero-stage { order: 3; height: 46vh; min-height: 330px; max-height: 420px; margin: 0 -12px 34px; }
   .hero-sub { order: 4; margin: 6px 0 22px; }
   .hero-actions { order: 5; }
   .hero-actions .btn { flex: 1 1 auto; }

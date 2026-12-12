@@ -31,21 +31,12 @@
   const hudBar = $('#hudBar');
   const hudMsg = $('#hudMsg');
 
-  const CREATORS = [
-    { name: 'Техно', pf: 'YouTube', reach: 2.1e6, hue: 248, img: 'tech' },
-    { name: 'Бьюти', pf: 'Shorts', reach: 1.4e6, hue: 296, img: 'beauty' },
-    { name: 'Финансы', pf: 'Telegram', reach: 460e3, hue: 232, img: 'finance' },
-    { name: 'Кино', pf: 'RuTube', reach: 690e3, hue: 276, img: 'cinema' },
-    { name: 'Фуд', pf: 'VK Видео', reach: 540e3, hue: 312, img: 'food' },
-    { name: 'Спорт', pf: 'Telegram', reach: 310e3, hue: 258, img: 'fitness' },
-    { name: 'Геймер', pf: 'Twitch', reach: 820e3, hue: 268, img: 'gamer' },
-  ];
-  // аватарки — вымышленные блогеры, сгенерированы для примера
-  for (const c of CREATORS) {
-    const im = new Image();
-    im.decoding = 'async';
-    im.src = `assets/creators/${c.img}.jpg`;
-    c.pic = im;
+  const CREATORS = [];
+  const avatar = new Image();
+  avatar.decoding = 'async';
+  avatar.src = 'assets/creators/nomatter.png';
+  for (const hue of [248, 296, 232, 276, 312, 258, 268]) {
+    CREATORS.push({ name: 'nomatter', pf: 'YouTube', reach: 4320, hue, pic: avatar });
   }
   const nodes = CREATORS.map((c, i) => ({
     ...c, i, x: 0, y: 0, bx: 0, by: 0, ph: i * 1.7,
@@ -54,7 +45,8 @@
 
   const fmtReach = (n) => {
     if (n >= 1e6) return (n / 1e6).toFixed(1).replace('.', ',').replace(',0', '') + ' млн';
-    if (n >= 1e3) return Math.round(n / 1e3) + ' тыс.';
+    if (n >= 1e4) return Math.round(n / 1e3) + ' тыс.';
+    if (n >= 1e3) return (n / 1e3).toFixed(2).replace(/\.?0+$/, '').replace('.', ',') + ' тыс.';
     return String(Math.round(n));
   };
 
@@ -151,7 +143,7 @@
     A.y = C.y + imgW * 0.01;
     nodeR = small ? 22 : 30;
     const rx = sr.width * (small ? 0.42 : 0.5);
-    const ry = sr.height * (small ? 0.41 : 0.46);
+    const ry = sr.height * (small ? 0.36 : 0.46);
     const n = nodes.length;
     nodes.forEach((nd, i) => {
       const ang = -Math.PI / 2 + (i / n) * Math.PI * 2 + (small ? 0 : 0.18);
@@ -466,13 +458,18 @@
       }
       // label
       const ly = nd.y + r + 20;
-      const lx = clamp(nd.x, 46, W - 46);
+      const lh = small ? 13 : 16;
+      const subs = `${fmtReach(nd.reach)} подписчиков`;
+      ctx.font = `500 ${small ? 10 : 12}px Onest, sans-serif`;
+      const half = ctx.measureText(subs).width / 2 + 6;
+      const lx = clamp(nd.x, half, W - half);
       ctx.font = `700 ${small ? 11 : 13}px Onest, sans-serif`;
       ctx.fillStyle = '#f3eeff';
       ctx.fillText(nd.name, lx, ly);
       ctx.font = `500 ${small ? 10 : 12}px Onest, sans-serif`;
       ctx.fillStyle = nd.linked ? '#c4a4ff' : 'rgba(169, 156, 198, 0.9)';
-      ctx.fillText(`${nd.linked ? '✓ ' : ''}${nd.pf} · ${fmtReach(nd.reach)}`, lx, ly + (small ? 14 : 17));
+      ctx.fillText(`${nd.linked ? '✓ ' : ''}${nd.pf}`, lx, ly + lh);
+      ctx.fillText(subs, lx, ly + lh * 2);
       ctx.restore();
     }
 

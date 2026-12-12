@@ -32,9 +32,9 @@
   const hudMsg = $('#hudMsg');
 
   const CREATORS = [];
-  const pic = (src) => { const im = new Image(); im.decoding = 'async'; im.referrerPolicy = 'no-referrer'; im.src = src; return im; };
+  const pic = (src) => { const im = new Image(); im.decoding = 'async'; im.src = src; return im; };
   const PEOPLE = [
-    { name: 'cookie', pf: 'YouTube', reach: 349000, pic: pic('https://yt3.googleusercontent.com/j-Bfx7RpE3g_MNO87fn-JVyG_rgLm9rl0oGIu55s2zdzyd1Mun-ViD9DTxnl3KfcDDDW6aiA=s176-c-k-c0x00ffffff-no-rj') },
+    { name: 'cookie', pf: 'YouTube', reach: 349000, pic: pic('assets/creators/cookie.jpg') },
     { name: 'nomatter', pf: 'YouTube', reach: 4320, pic: pic('assets/creators/nomatter.png') },
   ];
   [352, 4, 358, 10, 348, 2, 6].slice(0, innerWidth <= 820 ? 5 : 7).forEach((hue, i) => {
